@@ -10,7 +10,7 @@ the hexadecimal bytes.
 
 ## Requirements
 
-- Python 3.10 or newer
+- Python 3.6 or newer
 - Tkinter (often packaged separately from Python on Linux)
 
 ## Run
