@@ -8,6 +8,16 @@ highlighted, and the Previous/Next controls jump between change blocks. Binary
 files are shown as hex dumps with byte offsets and printable ASCII alongside
 the hexadecimal bytes.
 
+## Screenshots
+
+### Text comparison
+
+![QDiff comparing text files](qdiff_text.png)
+
+### Hex comparison
+
+![QDiff comparing binary files in hex view](qdiff_hex.png)
+
 ## Requirements
 
 - Python 3.6 or newer
