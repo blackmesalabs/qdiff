@@ -12,25 +12,24 @@ WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
 FITNESS FOR A PARTICULAR PURPOSE. See <https://www.gnu.org/licenses/>.
 """
 
-from __future__ import annotations
-
 import argparse
 import difflib
 import tkinter as tk
 import tkinter.font as tkfont
 from pathlib import Path
 from tkinter import filedialog, messagebox, ttk
+from typing import List, Optional, Tuple
 
 
 class QDiff:
     COLORS = {"replace": "#fff0bd", "delete": "#ffd9d9", "insert": "#d9f2d9"}
 
-    def __init__(self, root: tk.Tk, left: str | None = None, right: str | None = None):
+    def __init__(self, root: tk.Tk, left: Optional[str] = None, right: Optional[str] = None):
         self.root = root
         root.title("QDiff (C)2026 BlackMesaLabs")
         root.geometry("1200x760")
-        self.paths: list[Path | None] = [None, None]
-        self.blocks: list[tuple[int, int]] = []
+        self.paths: List[Optional[Path]] = [None, None]
+        self.blocks: List[Tuple[int, int]] = []
         self.current = -1
         self.syncing = False
         self.binary = [False, False]
@@ -48,8 +47,8 @@ class QDiff:
     def _build(self) -> None:
         bar = ttk.Frame(self.root, padding=8)
         bar.pack(fill="x")
-        self.path_labels: list[tk.StringVar] = []
-        self.pane_titles: list[tk.StringVar] = []
+        self.path_labels: List[tk.StringVar] = []
+        self.pane_titles: List[tk.StringVar] = []
         for side, name in enumerate(("Left", "Right")):
             label = tk.StringVar(value="Choose a file…")
             self.path_labels.append(label)
@@ -68,9 +67,9 @@ class QDiff:
 
         split = ttk.Panedwindow(self.root, orient="horizontal")
         split.pack(fill="both", expand=True, padx=8, pady=8)
-        self.views: list[tk.Text] = []
-        self.gutters: list[tk.Text] = []
-        self.bars: list[ttk.Scrollbar] = []
+        self.views: List[tk.Text] = []
+        self.gutters: List[tk.Text] = []
+        self.bars: List[ttk.Scrollbar] = []
         for side, _name in enumerate(("Left", "Right")):
             pane = ttk.Frame(split)
             split.add(pane, weight=1)
@@ -151,7 +150,7 @@ class QDiff:
         self.code_font.configure(size=self.font_size)
         self.font_label.set(str(self.font_size))
 
-    def lines(self, side: int) -> list[str]:
+    def lines(self, side: int) -> List[str]:
         return self.views[side].get("1.0", "end-1c").splitlines()
 
     def compare(self) -> None:
