@@ -34,7 +34,7 @@ class QDiff:
         self.syncing = False
         self.binary = [False, False]
         self.font_size = 11
-        fixed_family = tkfont.nametofont("TkFixedFont", root=root).cget("family")
+        fixed_family = tkfont.nametofont("TkFixedFont" ).cget("family")
         self.code_font = tkfont.Font(root=root, family=fixed_family, size=self.font_size)
         self._build()
         if left:
