@@ -1,7 +1,9 @@
 # QDiff
 
 QDiff is a small side-by-side graphical comparer for text and binary files. It
-uses Python's standard library and Tkinter, with no third-party packages.
+is available as a Python/Tkinter application and as a C#/Avalonia application.
+The Python version uses only the standard library and has no third-party
+packages.
 
 The window shows the selected files in synchronized panes. Changed lines are
 highlighted, and the Previous/Next controls jump between change blocks. Binary
@@ -37,7 +39,32 @@ Or provide the two files on the command line:
 python3 qdiff.py path/to/left.txt path/to/right.txt
 ```
 
+## C# version
+
+The C# desktop application is in [`csharp/`](csharp/). It uses Avalonia and
+requires the .NET 10 SDK. From the repository root, launch the file chooser with:
+
+```sh
+./csharp/test.sh
+```
+
+Or compare two files directly:
+
+```sh
+./csharp/test.sh path/to/left.txt path/to/right.txt
+```
+
+The script builds and runs the application. The .NET SDK restores the Avalonia
+dependencies when needed.
+
 ## Controls
+
+Both versions provide file selection, comparison, change navigation, font
+size controls, and synchronized vertical scrolling. In the C# version, F7 moves
+to the next change, Shift+F7 moves to the previous change, Ctrl+O opens a file
+in the left pane, and Ctrl+Enter compares the files.
+
+### Python controls
 
 - **Left file… / Right file…**: choose or replace a file
 - **Compare**: compare the currently displayed files
