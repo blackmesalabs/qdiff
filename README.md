@@ -57,6 +57,18 @@ Or compare two files directly:
 The script builds and runs the application. The .NET SDK restores the Avalonia
 dependencies when needed.
 
+To publish a self-contained, single-file Windows x64 executable from Linux or
+Windows, run:
+
+```sh
+./csharp/publish.sh
+```
+
+The published files are written to
+`csharp/bin/Release/net10.0/win-x64/publish/`; the application executable is
+`qdiff.exe`. The .NET runtime is bundled, so users do not need to install .NET
+separately. The executable targets Windows x64 and does not run on Linux.
+
 ## Controls
 
 Both versions provide file selection, comparison, change navigation, font
